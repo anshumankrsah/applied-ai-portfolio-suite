@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio AI Suite</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><span class="brandmark">A</span><div><strong>Applied AI</strong><small>Portfolio suite</small></div></div>
+  <nav aria-label="Projects">
+    <a href="/" data-route="home" class="nav-link"><span class="nav-icon">⌂</span>Overview</a>
+    <a href="/knowbase" data-route="knowbase" class="nav-link"><span class="nav-icon">▤</span>KnowBase</a>
+    <a href="/agentflow" data-route="agentflow" class="nav-link"><span class="nav-icon">◇</span>AgentFlow</a>
+    <a href="/hirelens" data-route="hirelens" class="nav-link"><span class="nav-icon">▥</span>HireLens</a>
+  </nav>
+  <div class="sidebar-foot"><span class="dot" id="api-dot"></span><span id="api-status">Checking API…</span><a href="/docs" target="_blank" rel="noopener">API reference ↗</a></div>
+</aside>
+<main>
+  <header><div class="breadcrumb">Workspace <span>/</span> <span id="crumb">Overview</span></div><span class="local-tag" id="mode-tag"><i></i>Local-first</span></header>
+  <section id="home" class="view">
+    <div class="hero"><div><p class="eyebrow">ANSHUMAN KUMAR · PORTFOLIO</p><h1>Applied AI.<br>Built to solve real problems.</h1><p>Three working applications for document intelligence, agent workflows and career preparation.</p><a class="btn primary" href="/knowbase">Explore KnowBase <span>→</span></a></div>
+    <div class="hero-visual" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="stack-visual"><div class="visual-row"><span class="vicon">▤</span><span>Retrieve</span><b>01</b></div><div class="visual-row"><span class="vicon">◇</span><span>Orchestrate</span><b>02</b></div><div class="visual-row"><span class="vicon">▥</span><span>Analyze</span><b>03</b></div></div></div></div>
+    <h2 class="section-title">Projects</h2>
+    <div class="project-grid">
+      <a class="project-card" href="/knowbase"><div class="project-icon violet">▤</div><h3>KnowBase</h3><p>Ask questions across your documents with ranked retrieval and source citations.</p><div class="tags"><span>RAG</span><span>TF-IDF</span><span>Mistral</span></div><div class="launch">Open workspace <span>→</span></div></a>
+      <a class="project-card" href="/agentflow"><div class="project-icon green">◇</div><h3>AgentFlow</h3><p>Plan, research, execute and review tasks through a reproducible four-stage workflow.</p><div class="tags"><span>Agents</span><span>Orchestration</span></div><div class="launch">Open workspace <span>→</span></div></a>
+      <a class="project-card" href="/hirelens"><div class="project-icon orange">▥</div><h3>HireLens</h3><p>Compare a resume against a job description, identify gaps and prepare interview questions.</p><div class="tags"><span>Matching</span><span>Career AI</span></div><div class="launch">Open workspace <span>→</span></div></a>
+    </div>
+    <div class="info-box"><strong>Try any project without an API key.</strong> Local mode uses deterministic algorithms. Optional Mistral mode sends submitted content to the model provider when enabled.</div>
+  </section>
+  <section id="knowbase" class="view hidden">
+    <div class="page-title"><div><p class="eyebrow">DOCUMENT INTELLIGENCE</p><h1>KnowBase</h1><p>Search your documents and trace every answer back to evidence.</p></div><button class="btn secondary" id="rag-demo">Load sample</button></div>
+    <div class="workspace">
+      <div class="panel input-panel"><h2>Knowledge sources</h2>
+        <label class="drop-zone" for="rag-file"><span class="upload-symbol">↑</span><strong>Choose documents</strong><small>PDF, DOCX, TXT, MD, CSV · 8 MB each</small></label><input type="file" id="rag-file" accept=".pdf,.docx,.txt,.md,.csv" multiple hidden>
+        <div id="source-list" class="file-list"><span class="muted">No documents uploaded</span></div>
+        <label for="rag-notes">Or paste a source</label><textarea id="rag-notes" rows="4" placeholder="Paste text to include in the knowledge base"></textarea><button id="rag-add" class="btn secondary small">Add text source</button>
+        <div class="control-row"><label>Retrieval<select id="rag-backend"><option value="tfidf">TF-IDF (local)</option><option value="semantic">LlamaIndex + FAISS</option></select></label><label>Answer mode<select id="rag-mode" class="mode-select"><option value="local">Local extractive</option><option value="mistral">Mistral LLM</option></select></label></div>
+        <p class="field-note">Semantic retrieval requires the optional dependency set and model files.</p>
+      </div>
+      <div class="panel result-panel"><h2>Ask your documents</h2><div class="chat-form"><textarea id="rag-question" rows="2" placeholder="What do the documents say about…?"></textarea><button id="rag-run" class="btn primary">Ask question <span>→</span></button></div><div id="rag-result" class="result-area empty"><div class="empty-mark">▤</div><strong>Evidence is one question away</strong><p>Add a source and ask a question to see relevant passages.</p></div></div>
+    </div>
+  </section>
+  <section id="agentflow" class="view hidden">
+    <div class="page-title"><div><p class="eyebrow">WORKFLOW ORCHESTRATION</p><h1>AgentFlow</h1><p>Move a task through planning, evidence extraction, execution and review.</p></div><button class="btn secondary" id="agent-demo">Load sample</button></div>
+    <div class="workspace">
+      <div class="panel input-panel"><h2>New workflow</h2><label for="agent-task">Task</label><textarea id="agent-task" rows="4" placeholder="What do you want the workflow to produce?"></textarea><label for="agent-notes">Source notes / context</label><textarea id="agent-notes" rows="9" placeholder="Provide facts, requirements or research notes."></textarea><label>Execution mode<select id="agent-mode" class="mode-select"><option value="local">Local template workflow</option><option value="mistral">Mistral multi-agent</option></select></label><button class="btn primary full" id="agent-run">Run workflow <span>→</span></button><p class="field-note">The workflow does not browse the web or take external actions.</p></div>
+      <div class="panel result-panel"><h2>Workflow output</h2><div class="pipeline"><span>Plan</span><i></i><span>Research</span><i></i><span>Execute</span><i></i><span>Review</span></div><div id="agent-result" class="result-area empty"><div class="empty-mark">◇</div><strong>Start a workflow</strong><p>Agent outputs will appear here in order.</p></div></div>
+    </div>
+  </section>
+  <section id="hirelens" class="view hidden">
+    <div class="page-title"><div><p class="eyebrow">CAREER INTELLIGENCE</p><h1>HireLens</h1><p>Find relevant resume evidence, skill gaps and interview practice topics.</p></div><button class="btn secondary" id="hire-demo">Load sample</button></div>
+    <div class="workspace">
+      <div class="panel input-panel"><h2>Compare documents</h2><label class="drop-zone compact" for="hire-file"><span class="upload-symbol">↑</span><strong>Upload resume</strong><small>PDF, DOCX or text</small></label><input id="hire-file" type="file" accept=".pdf,.docx,.txt,.md" hidden><label for="resume-text">Resume</label><textarea id="resume-text" rows="7" placeholder="Paste your resume here"></textarea><label for="jd-text">Job description</label><textarea id="jd-text" rows="7" placeholder="Paste the job requirements"></textarea><label>Analysis mode<select id="hire-mode" class="mode-select"><option value="local">Local skill matcher</option><option value="mistral">Mistral coaching</option></select></label><button id="hire-run" class="btn primary full">Analyze fit <span>→</span></button></div>
+      <div class="panel result-panel"><h2>Match report</h2><div id="hire-result" class="result-area empty"><div class="empty-mark">▥</div><strong>Compare your resume</strong><p>Upload or paste a resume and job description to generate a match report.</p></div></div>
+    </div>
+  </section>
+  <p class="footer">Portfolio AI Suite · FastAPI + Python</p>
+</main></div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script src="/static/app.js" defer></script>
+</body></html>
