@@ -1,0 +1,8 @@
+Task: Outline a plan to launch an internal AI helpdesk pilot.
+
+Pilot audience: 25 employees from the operations team.
+Use existing helpdesk documentation as the only approved information source.
+Success targets: measure answer helpfulness and unanswered questions.
+Run a two-week pilot.
+Escalate unresolved queries to a human support specialist.
+Avoid storing personal data in logs.

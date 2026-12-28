@@ -1,0 +1,4 @@
+Junior AI Engineer
+We seek Python, SQL, FastAPI, Git, Docker, RAG, LLMs, LlamaIndex and Azure experience.
+Exposure to embeddings and vector search is preferred.
+Good communication skills.

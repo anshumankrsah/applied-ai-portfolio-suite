@@ -1,0 +1,5 @@
+Sample candidate — AI/ML Graduate
+Python, SQL, Java, Git, React, TensorFlow
+Developed a RAG chatbot using LlamaIndex and Mistral.
+Built a computer vision project in Python using TensorFlow.
+Internship: Azure Machine Learning.
