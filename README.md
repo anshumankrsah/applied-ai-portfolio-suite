@@ -4,6 +4,19 @@ A runnable, local-first Python/FastAPI portfolio containing three original appli
 Every project has a dedicated UI, an API endpoint, and its own service module.
 A paid API is **not** required to try the included local demos.
 
+## Résumé project index
+
+| Project | Source | Status |
+|---|---|---|
+| Retail Sales & Customer Analytics | [Project and dashboard](retail-data-analytics/) | 1,195 clean synthetic orders, 8 SQL reports, Excel reporting; all eight tests passed again |
+| HireLens — Resume & Job Description Analysis | [Service code](app/services/recruitment.py) · [Application](app/) | Existing runnable portfolio prototype |
+| Explainable Medical Image Classification | [Documentation](MEDICAL_CLASSIFICATION.md) · [Download complete reference source](medical-image-classification.zip) | Newly created public PathMNIST reference; four heatmap tests passed, real training/UI not executed |
+| Multi-stage chatbot scoring | [Documentation](CHATBOT_SCORING.md) · [Download complete reference source](chatbot-scoring-demo.zip) | Independent fictional workflow demo, not original company assignment; all five local tests passed |
+
+Power BI: a [DAX and report build guide](POWER_BI_GUIDE.md) extends the retail analytics project. It is not a completed PBIX file.
+
+For the two reference implementations, extract each ZIP and follow its README. These are new AI-assisted public portfolio examples, not employer-owned source or archived original academic code.
+
 ## 1. Run locally
 
 Requires Python 3.10–3.12 (tested on 3.12).
@@ -184,3 +197,4 @@ docker run --rm -p 8000:8000 applied-ai-suite
 This is a portfolio prototype, not a production system. It uses no persistent database or accounts; browser state resets on navigation and files are processed in memory. There is no OCR for scanned PDFs, rate limiting, auth, real-time progress streaming, external research, or independently verified LLM evaluations. Uploaded text is truncated to bounded lengths. Do not deploy publicly with sensitive documents or unrestricted paid API access without adding authentication, rate limits, privacy controls, storage policies and a security review.
 
 The base backend and API tests were validated. Visual browser smoke testing was not completed because the installed browser executable was unavailable. Optional live Mistral/FAISS paths require API/model setup.
+
