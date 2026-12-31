@@ -1,0 +1,6 @@
+synthetic_account,fit_score,priority,example_campaign_url
+Sample SaaS A,100,high,https://example.com/checklist?utm_source=portfolio_demo&utm_medium=organic&utm_campaign=outbound_data_quality_checklist&utm_content=fit_100
+Sample Agency B,85,high,https://example.com/checklist?utm_source=portfolio_demo&utm_medium=organic&utm_campaign=outbound_data_quality_checklist&utm_content=fit_85
+Sample Services C,85,high,https://example.com/checklist?utm_source=portfolio_demo&utm_medium=organic&utm_campaign=outbound_data_quality_checklist&utm_content=fit_85
+Sample Enterprise E,45,low,https://example.com/checklist?utm_source=portfolio_demo&utm_medium=organic&utm_campaign=outbound_data_quality_checklist&utm_content=fit_45
+Sample Studio D,15,low,https://example.com/checklist?utm_source=portfolio_demo&utm_medium=organic&utm_campaign=outbound_data_quality_checklist&utm_content=fit_15
